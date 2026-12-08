@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js"></script>
 <script>if(typeof mqtt==='undefined'){document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js"><\/script>');}</script>
-<title>Ludo Royal </title>
+<title>Ludo Lib</title>
 <style>
 body{margin:0;background-color:#b06f31;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 46px,rgba(40,20,5,.55) 46px,rgba(40,20,5,.55) 48px),repeating-linear-gradient(0deg,rgba(90,50,15,.16) 0,rgba(90,50,15,.16) 1px,rgba(0,0,0,0) 1px,rgba(0,0,0,0) 5px,rgba(255,220,160,.12) 5px,rgba(255,220,160,.12) 6px,rgba(0,0,0,0) 6px,rgba(0,0,0,0) 11px),linear-gradient(90deg,#b8793a,#c98a47 20%,#a8692c 40%,#c58343 60%,#b06f31 80%,#c98a47);background-attachment:fixed;color:#fff;font-family:Arial;text-align:center;padding:8px}
 h1{color:gold;margin:2px;font-size:26px}
@@ -191,12 +191,12 @@ window.setCount = function(n){
 </script>
 <link rel="icon" href="4e3c80e4-d3f7-2f15-c43d-e57c002cb807.jpeg">
 <link rel="apple-touch-icon" href="4e3c80e4-d3f7-2f15-c43d-e57c002cb807.jpeg">
-<meta name="apple-mobile-web-app-title" content="Ludo Royal">
+<meta name="apple-mobile-web-app-title" content="Ludo Lib">
 <meta name="theme-color" content="#1a0b2e">
 <link rel="manifest" href="manifest.json">
 </head>
 <body>
-<h1>👑 LUDO ROYAL </h1>
+<h1>👑 LUDO LIB </h1>
 <div><button id="menuBtn" onclick="window.openMenu()">☰ MENU</button></div>
 <div id="menuOverlay" class="ov hide" onclick="if(event.target==this)window.closeMenu()"><div id="menuCard">
 <h2 style="margin:0 0 10px;color:#ffd84a;text-shadow:0 2px 0 #5a3a00">☰ MENU</h2>
@@ -230,14 +230,14 @@ window.setCount = function(n){
 
 <div id="splash" onclick="window.endSplash()">
 <div id="splBoard"></div><div id="splVeil"></div>
-<div class="splC"><div class="crown" style="font-size:72px">👑</div><div class="logoT" style="font-size:72px">LUDO</div><div class="logoT2" style="font-size:46px">ROYAL</div>
+<div class="splC"><div class="crown" style="font-size:72px">👑</div><div class="logoT" style="font-size:72px">LUDO</div><div class="logoT2" style="font-size:46px">LIB</div>
 <div class="emblem splE"><i style="background:#e62e2e"></i><i style="background:#2196f3"></i><span class="die">⚅</span><i style="background:#e0b000"></i><i style="background:#1da851"></i></div>
 <div class="splBar"><b id="splFill"></b></div><div id="splTap">LOADING...</div></div></div>
 <script>try{if(sessionStorage.getItem('ludoReplay')){var _s=document.getElementById('splash');_s.parentNode.removeChild(_s);}}catch(e){}</script>
 <div id="startOverlay" class="ov">
 <div id="homeBoard"></div><div id="homeVeil"></div>
 <div id="homeView">
-<div class="logoBox"><div class="crown">👑</div><div class="logoT">LUDO</div><div class="logoT2">ROYAL</div>
+<div class="logoBox"><div class="crown">👑</div><div class="logoT">LUDO</div><div class="logoT2">LIB</div>
 <div class="emblem"><i style="background:#e62e2e"></i><i style="background:#2196f3"></i><span class="die">⚅</span><i style="background:#e0b000"></i><i style="background:#1da851"></i></div></div>
 <div class="tiles">
 <button class="tile" onclick="window.homeGo('cpu')"><span class="ti">🤖</span>VS<br>COMPUTER</button>
@@ -253,7 +253,7 @@ window.setCount = function(n){
 </div>
 </div>
 <div id="setupView" class="card vhide">
-<h2 id="setupTitle">👑 LUDO ROYAL</h2>
+<h2 id="setupTitle">👑 LUDO LIB</h2>
 <p id="modeInfo" style="font-size:12px;color:#555">Pass and Play: You all tap your own dice</p>
 <p id="howMany">How many players?</p>
 <button class="opt" id="opt2" onclick="window.setCount(2)">2 Players</button>
@@ -409,7 +409,7 @@ window.endSplash=function(){var e=document.getElementById('splash');if(!e||!e.cl
 (function(){var sp=document.getElementById('splash');if(!sp)return;try{document.getElementById('splBoard').innerHTML=document.getElementById('homeBoard').innerHTML;}catch(e){}
 setTimeout(function(){document.getElementById('splFill').style.width='100%';},60);
 setTimeout(function(){sp.classList.add('rdy');var t=document.getElementById('splTap');t.innerText='TAP TO PLAY';t.classList.add('rdy');},1800);})();
-window.homeGo=function(m){window._quick=false;document.getElementById('quickWho').classList.add('vhide');document.getElementById('setupTitle').innerText='👑 LUDO ROYAL';window.setMode(m);window.setCount(window._pcount||4);document.getElementById('homeView').classList.add('vhide');document.getElementById('setupView').classList.remove('vhide');};
+window.homeGo=function(m){window._quick=false;document.getElementById('quickWho').classList.add('vhide');document.getElementById('setupTitle').innerText='👑 LUDO LIB';window.setMode(m);window.setCount(window._pcount||4);document.getElementById('homeView').classList.add('vhide');document.getElementById('setupView').classList.remove('vhide');};
 window.homeBack=function(){document.getElementById('setupView').classList.add('vhide');document.getElementById('homeView').classList.remove('vhide');};
 window.roomFromHome=function(w){window.showRoomFromStart();setTimeout(function(){var e=document.getElementById(w=='join'?'joinCode':'roomName');if(e&&e.offsetParent)try{e.focus();}catch(x){}},50);};
 window.openScore=function(){try{showPts();}catch(e){}document.getElementById('scoreOverlay').classList.remove('hide');};
@@ -417,7 +417,7 @@ window.closeScore=function(){document.getElementById('scoreOverlay').classList.a
 window.openHow=function(){document.getElementById('howOverlay').classList.remove('hide');};
 window.closeHow=function(){document.getElementById('howOverlay').classList.add('hide');};
 window.openSettings=function(){window.openMenu();};
-window.shareGame=function(){var u=location.href.split('#')[0];var t='Play Ludo Royal with me!';try{if(navigator.share){navigator.share({title:'Ludo Royal',text:t,url:u}).catch(function(){});return;}}catch(e){}try{navigator.clipboard.writeText(u).then(function(){alert('Link copied!');},function(){prompt('Copy this link:',u);});}catch(e){prompt('Copy this link:',u);}};
+window.shareGame=function(){var u=location.href.split('#')[0];var t='Play Ludo Lib with me!';try{if(navigator.share){navigator.share({title:'Ludo Lib',text:t,url:u}).catch(function(){});return;}}catch(e){}try{navigator.clipboard.writeText(u).then(function(){alert('Link copied!');},function(){prompt('Copy this link:',u);});}catch(e){prompt('Copy this link:',u);}};
 window.showRoomFromStart=function(){document.getElementById('startOverlay').classList.add('hide');window.showRoom();};
 var BROKERS=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 var NS='ludoroyal1/',GRACE=25000;
@@ -679,8 +679,8 @@ function renderResults(final){var h='',i;
 function showPlace(t,left){renderResults(false);}
 function showFinal(){renderResults(true);}
 window.winSound=function(){window.toggleMusic();document.getElementById('winSnd').innerText=window._musicOn?'🔊':'🔇';};
-window.shareResult=function(){var l=[];for(var i=0;i<places.length;i++)l.push((i+1)+'. '+names[places[i]]);var txt='Ludo Royal results: '+l.join('  ')+(window._mode=='cpu'?'  |  '+ptsText(names[human]):'');
- try{if(navigator.share){navigator.share({title:'Ludo Royal',text:txt,url:location.href}).catch(function(){});return;}}catch(e){}
+window.shareResult=function(){var l=[];for(var i=0;i<places.length;i++)l.push((i+1)+'. '+names[places[i]]);var txt='Ludo Lib results: '+l.join('  ')+(window._mode=='cpu'?'  |  '+ptsText(names[human]):'');
+ try{if(navigator.share){navigator.share({title:'Ludo Lib',text:txt,url:location.href}).catch(function(){});return;}}catch(e){}
  try{navigator.clipboard.writeText(txt+' '+location.href).then(function(){document.getElementById('msg').innerText='Result copied - paste it to share!';},function(){document.getElementById('msg').innerText=txt;});}catch(e){document.getElementById('msg').innerText=txt;}};
 window.replayGame=function(){try{sessionStorage.setItem('ludoReplay',JSON.stringify(window._lastCfg||{mode:'pass',count:4,names:[]}));}catch(e){}location.reload();};
 function nextTurn(){clearGlow();waiting=false;var all=document.querySelectorAll('.score div');for(var i=0;i<all.length;i++)all[i].classList.remove('on2');var ix=active.indexOf(turn),guard=0;do{ix=(ix+1)%active.length;guard++;}while(isDone(active[ix])&&guard<=active.length);turn=active[ix];document.getElementById('p'+turn).classList.add('on2');updDice();if(isCpu(turn))cpuTurn();else document.getElementById('msg').innerText=names[turn]+' turn - Tap YOUR corner dice';}
