@@ -1,14 +1,27 @@
 {
-  "name": "Ludo Royal",
-  "short_name": "Ludo Royal",
+  "name": "LUDO LIB - Liberia's Own",
+  "short_name": "LUDO LIB",
+  "description": "Liberia's Own Ludo! Roll like a Liberian. Play with friends in Monrovia & worldwide! 231 to the world.",
+  "id": "/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#1a0b2e",
-  "theme_color": "#1a0b2e",
+  "orientation": "portrait",
+  "background_color": "#0A1A3A",
+  "theme_color": "#BF0A30",
+  "categories": ["games", "entertainment"],
   "icons": [
     {
-      "src": "4e3c80e4-d3f7-2f15-c43d-e57c002cb807.jpeg",
+      "src": "d587b620-0bca-3987-46b0-c22d3ca6e2f0.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "d587b620-0bca-3987-46b0-c22d3ca6e2f0.jpeg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
