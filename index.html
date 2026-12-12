@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -88,6 +89,13 @@ button{border:0;border-radius:20px;padding:8px 14px;font-weight:bold;cursor:poin
 .splBar b{display:block;height:100%;width:0;background:linear-gradient(#ffe27a,#d9a400);transition:width 1.6s ease-out}
 #splTap{font-weight:bold;letter-spacing:2px;color:#ffd84a;font-size:18px}
 #splTap.rdy{animation:splPulse 1s ease-in-out infinite}@keyframes splPulse{50%{opacity:.35}}
+.tile.wide small{display:block}
+#voiceBar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:8px;background:rgba(8,20,70,.92);border:2px solid #f2b705;border-radius:30px;padding:6px 10px;max-width:96vw;color:#fff;font-size:12px;font-weight:bold}
+#voiceBar button{border:0;border-radius:50%;width:38px;height:38px;font-size:18px;background:#fff;padding:0;margin:0}
+#voiceBar button.muted{background:#e62e2e}
+#vList{display:flex;gap:8px;flex-wrap:wrap;max-width:62vw}
+.vp i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#888;margin-right:4px}
+.vp.sp i{background:#3cff6b;box-shadow:0 0 8px 3px #3cff6b}
 .vhide{display:none!important}
 .score{display:none!important}
 #startOverlay{background:#0a2a7a}
@@ -233,6 +241,7 @@ window.setCount = function(n){
 </div>
 <div id="msg">Pick players to start</div>
 
+<div id="voiceBar" class="vhide"><button id="vMic" onclick="window.voiceMute()">🎙</button><span id="vList"></span><button onclick="window.voiceOff()" title="Leave voice">✖</button></div>
 <div id="splash" onclick="window.endSplash()">
 <div id="splBoard"></div><div id="splVeil"></div>
 <div class="splC"><div class="crown" style="font-size:72px">👑</div><div class="logoT" style="font-size:72px">LUDO</div><div class="logoT2" style="font-size:46px">LIB</div>
@@ -250,6 +259,7 @@ window.setCount = function(n){
 <button class="tile" onclick="window.roomFromHome('create')"><span class="ti">🏠</span>CREATE<br>ROOM</button>
 <button class="tile" onclick="window.roomFromHome('join')"><span class="ti">🔑</span>JOIN<br>ROOM</button>
 <button class="tile wide" onclick="window.quickGo()"><span class="ti">⚡</span>QUICK MODE</button>
+<button class="tile wide" onclick="window.onlineGo()"><span class="ti">🌍</span><span>ONLINE MODE<small style="font-size:11px;letter-spacing:0;font-weight:normal">with voice chat</small></span></button>
 </div>
 <div class="rrow">
 <button class="rbtn" onclick="window.openScore()">🏆<small>SCORE</small></button>
@@ -283,7 +293,7 @@ window.setCount = function(n){
 <div id="howOverlay" class="ov hide"><div class="card" style="text-align:left"><h2 style="text-align:center">📖 HOW TO PLAY</h2>
 <p style="font-size:14px;line-height:1.5">🎲 Tap the dice on your turn.<br>6️⃣ A six brings a seed out of base and gives you another roll.<br>⭐ Stars are safe squares.<br>💥 Landing on an opponent sends their seed home and gives you another turn.<br>🏁 Get all 4 seeds home to win.</p>
 <button class="big gold" onclick="window.closeHow()">CLOSE</button></div></div>
-<div id="roomOverlay" class="ov hide"><div class="card"><h2>🏠 ROOM</h2>
+<div id="roomOverlay" class="ov hide"><div class="card"><h2 id="roomTitle">🏠 ROOM</h2>
 <div id="roomSetup">
 <input id="roomName" placeholder="Your name (optional)" maxlength="12" style="box-sizing:border-box;margin:0 0 6px">
 <p style="margin:4px 0"><b>How many players in your room?</b></p>
@@ -293,7 +303,7 @@ window.setCount = function(n){
 <button class="big dark" onclick="window.joinRoom()">➡ JOIN ROOM</button>
 </div>
 <div id="createdBox" style="display:none;background:#fffbe6;padding:10px;border-radius:10px"><div>Your Code (share it with your friends):</div><div id="roomCodeBig" style="font-size:30px;font-weight:bold;letter-spacing:5px">----</div><button class="big dark" onclick="window.copyRoom()">📋 COPY</button></div>
-<div id="lobbyBox" style="display:none;margin-top:8px"><p id="lobbyTitle" style="font-weight:bold;margin:6px 0"></p><div id="lobbyList" style="text-align:left;font-weight:bold;line-height:1.7"></div></div>
+<div id="lobbyBox" style="display:none;margin-top:8px"><button class="big gold" id="voiceOnBtn" style="display:none" onclick="window.voiceOn()">🎙 TURN ON VOICE CHAT</button><p id="voiceHint" style="display:none;font-size:12px;color:#555;margin:2px 0 6px">Tap it so you can talk with the other players. Use headphones to avoid echo.</p><p id="lobbyTitle" style="font-weight:bold;margin:6px 0"></p><div id="lobbyList" style="text-align:left;font-weight:bold;line-height:1.7"></div></div>
 <button id="roomStartBtn" class="big gold" style="display:none" onclick="window.netStart()">▶ START GAME</button>
 <button class="big" onclick="window.closeRoom()">⬅ BACK</button><p id="roomMsg" style="color:#b00"></p></div></div>
 <div id="winOverlay" class="ov hide"><div id="winRibWrap"><div id="winRib">Congratulations!</div><div id="winCard">
@@ -416,13 +426,63 @@ setTimeout(function(){document.getElementById('splFill').style.width='100%';},60
 setTimeout(function(){sp.classList.add('rdy');var t=document.getElementById('splTap');t.innerText='TAP TO PLAY';t.classList.add('rdy');},1800);})();
 window.homeGo=function(m){window._quick=false;document.getElementById('quickWho').classList.add('vhide');document.getElementById('setupTitle').innerText='👑 LUDO LIB';window.setMode(m);window.setCount(window._pcount||4);document.getElementById('homeView').classList.add('vhide');document.getElementById('setupView').classList.remove('vhide');};
 window.homeBack=function(){document.getElementById('setupView').classList.add('vhide');document.getElementById('homeView').classList.remove('vhide');};
-window.roomFromHome=function(w){window.showRoomFromStart();setTimeout(function(){var e=document.getElementById(w=='join'?'joinCode':'roomName');if(e&&e.offsetParent)try{e.focus();}catch(x){}},50);};
+window.roomFromHome=function(w){window._voiceMode=false;document.getElementById('roomTitle').innerText='🏠 ROOM';window.showRoomFromStart();setTimeout(function(){var e=document.getElementById(w=='join'?'joinCode':'roomName');if(e&&e.offsetParent)try{e.focus();}catch(x){}},50);};
 window.openScore=function(){try{showPts();}catch(e){}document.getElementById('scoreOverlay').classList.remove('hide');};
 window.closeScore=function(){document.getElementById('scoreOverlay').classList.add('hide');};
 window.openHow=function(){document.getElementById('howOverlay').classList.remove('hide');};
 window.closeHow=function(){document.getElementById('howOverlay').classList.add('hide');};
 window.openSettings=function(){window.openMenu();};
 window.shareGame=function(){var u=location.href.split('#')[0];var t='Play Ludo Lib with me!';try{if(navigator.share){navigator.share({title:'Ludo Lib',text:t,url:u}).catch(function(){});return;}}catch(e){}try{navigator.clipboard.writeText(u).then(function(){alert('Link copied!');},function(){prompt('Copy this link:',u);});}catch(e){prompt('Copy this link:',u);}};
+
+// ---------- VOICE CHAT (WebRTC mesh, signalling over the room MQTT) ----------
+var vc={on:false,stream:null,peers:{},muted:false,ctx:null,an:null,tm:null,hand:null};
+var ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}];
+function vName(){return net.host?(net.players[0]&&net.players[0].name)||'HOST':(net.myname||'PLAYER');}
+function vSend(to,k,d,r){try{net.mq.publish(net.base+'/v',JSON.stringify({f:net.cid,n:vName(),to:to,k:k,d:d,r:r}));}catch(e){}}
+function vMsg(t){var h=document.getElementById('voiceHint');if(h){h.style.display='block';h.innerText=t;}}
+function vLevel(an){var a=new Uint8Array(an.fftSize);an.getByteTimeDomainData(a);var m=0,i;for(i=0;i<a.length;i++){var v=Math.abs(a[i]-128);if(v>m)m=v;}return m;}
+function vWatch(stream){try{if(!vc.ctx)return null;var src=vc.ctx.createMediaStreamSource(stream),an=vc.ctx.createAnalyser();an.fftSize=256;src.connect(an);return an;}catch(e){return null;}}
+function vRender(){var h='<span class="vp'+(vc.meSp&&!vc.muted?' sp':'')+'"><i></i>'+esc(vName())+(vc.muted?' 🔇':'')+'</span>',id;
+ for(id in vc.peers){var q=vc.peers[id];h+='<span class="vp'+(q.sp?' sp':'')+'"><i></i>'+esc(q.name||'?')+(q.bad?' ⚠':'')+'</span>';}
+ var l=document.getElementById('vList');if(l)l.innerHTML=h;}
+function vPeer(id,name,fresh){var q=vc.peers[id];if(q&&fresh){try{q.pc.close();}catch(e){}if(q.au&&q.au.parentNode)q.au.parentNode.removeChild(q.au);q=null;}
+ if(q){if(name)q.name=name;return q;}
+ var pc=new RTCPeerConnection({iceServers:ICE});q={id:id,name:name,pc:pc,buf:[],sp:false,an:null,bad:false};vc.peers[id]=q;
+ vc.stream.getTracks().forEach(function(t){pc.addTrack(t,vc.stream);});
+ pc.onicecandidate=function(e){if(e.candidate)vSend(id,'ice',e.candidate);};
+ pc.ontrack=function(e){var st=e.streams[0]||new MediaStream([e.track]);if(!q.au){q.au=document.createElement('audio');q.au.autoplay=true;q.au.setAttribute('playsinline','');q.au.style.display='none';document.body.appendChild(q.au);}q.au.srcObject=st;try{var pr=q.au.play();if(pr&&pr.catch)pr.catch(function(){});}catch(x){}q.an=vWatch(st);};
+ pc.onconnectionstatechange=function(){var cs=pc.connectionState;q.bad=(cs=='failed'||cs=='disconnected');if(cs=='failed'){vMsg('Could not connect voice with '+(q.name||'a player')+'. Their network may block voice. Try turning voice off and on.');}vRender();};
+ vRender();return q;}
+function vOffer(q){q.pc.createOffer().then(function(o){return q.pc.setLocalDescription(o);}).then(function(){vSend(q.id,'offer',q.pc.localDescription);}).catch(function(){});}
+function vFlush(q){var b=q.buf;q.buf=[];b.forEach(function(c){try{q.pc.addIceCandidate(c);}catch(e){}});}
+function vRecv(m){if(!vc.on||!m||m.f==net.cid)return;if(m.to!='*'&&m.to!=net.cid)return;var q;
+ if(m.k=='hi'){q=vPeer(m.f,m.n,!m.r);if(!m.r)vSend(m.f,'hi',null,1);if(net.cid<m.f&&(!q.started)){q.started=true;vOffer(q);}return;}
+ if(m.k=='offer'){q=vPeer(m.f,m.n,false);q.started=true;q.pc.setRemoteDescription(m.d).then(function(){vFlush(q);return q.pc.createAnswer();}).then(function(a){return q.pc.setLocalDescription(a);}).then(function(){vSend(m.f,'answer',q.pc.localDescription);}).catch(function(){});return;}
+ if(m.k=='answer'){q=vc.peers[m.f];if(q)q.pc.setRemoteDescription(m.d).then(function(){vFlush(q);}).catch(function(){});return;}
+ if(m.k=='ice'){q=vc.peers[m.f];if(!q)return;if(q.pc.remoteDescription){try{q.pc.addIceCandidate(m.d);}catch(e){}}else q.buf.push(m.d);return;}
+ if(m.k=='bye'){q=vc.peers[m.f];if(q){try{q.pc.close();}catch(e){}if(q.au&&q.au.parentNode)q.au.parentNode.removeChild(q.au);delete vc.peers[m.f];vRender();}}}
+window.voiceOn=function(){
+ if(!net.on||vc.on)return;
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)||typeof RTCPeerConnection=='undefined'){vMsg('Voice chat is not supported on this browser. Open the game in Safari or Chrome using the https link.');return;}
+ try{vc.ctx=new (window.AudioContext||window.webkitAudioContext)();if(vc.ctx.resume)vc.ctx.resume();}catch(e){vc.ctx=null;}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(st){
+  if(!net.on){st.getTracks().forEach(function(t){t.stop();});return;}
+  vc.stream=st;vc.on=true;vc.muted=false;vc.an=vWatch(st);
+  vc.hand=function(topic,payload){if(topic!=net.base+'/v')return;var m;try{m=JSON.parse(payload.toString());}catch(e){return;}try{vRecv(m);}catch(e){}};
+  net.mq.on('message',vc.hand);
+  net.mq.subscribe(net.base+'/v',{qos:0},function(){vSend('*','hi');});
+  vc.tm=setInterval(function(){if(vc.an){var s1=vLevel(vc.an)>14;if(s1!=vc.meSp){vc.meSp=s1;vRender();}}for(var id in vc.peers){var q=vc.peers[id],sp=q.an?vLevel(q.an)>10:false;if(sp!=q.sp){q.sp=sp;vRender();}}},250);
+  document.getElementById('voiceBar').classList.remove('vhide');document.getElementById('vMic').className='';document.getElementById('vMic').innerText='🎙';
+  var b=document.getElementById('voiceOnBtn');if(b){b.innerText='🎙 VOICE CHAT IS ON';b.disabled=true;}vMsg('Voice is on. Use the 🎙 button at the bottom to mute yourself.');vRender();
+ }).catch(function(){vMsg('Microphone blocked. Allow the microphone for this page in your phone settings, then tap again.');});};
+window.voiceMute=function(){if(!vc.on||!vc.stream)return;vc.muted=!vc.muted;vc.stream.getAudioTracks().forEach(function(t){t.enabled=!vc.muted;});var b=document.getElementById('vMic');b.className=vc.muted?'muted':'';b.innerText=vc.muted?'🔇':'🎙';vRender();};
+window.voiceOff=function(){if(!vc.on)return;try{vSend('*','bye');}catch(e){}
+ try{if(net.mq&&vc.hand)net.mq.removeListener('message',vc.hand);}catch(e){}
+ for(var id in vc.peers){var q=vc.peers[id];try{q.pc.close();}catch(e){}if(q.au&&q.au.parentNode)q.au.parentNode.removeChild(q.au);}
+ vc.peers={};if(vc.tm)clearInterval(vc.tm);vc.tm=null;try{vc.stream.getTracks().forEach(function(t){t.stop();});}catch(e){}try{if(vc.ctx)vc.ctx.close();}catch(e){}
+ vc.stream=null;vc.ctx=null;vc.an=null;vc.on=false;vc.hand=null;document.getElementById('voiceBar').classList.add('vhide');
+ var b=document.getElementById('voiceOnBtn');if(b){b.innerText='🎙 TURN ON VOICE CHAT';b.disabled=false;}};
+window.onlineGo=function(){window._voiceMode=true;document.getElementById('roomTitle').innerText='🌍 ONLINE MODE';window.showRoomFromStart();};
 window.showRoomFromStart=function(){document.getElementById('startOverlay').classList.add('hide');window.showRoom();};
 var BROKERS=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 var NS='ludoroyal1/',GRACE=25000;
@@ -444,12 +504,12 @@ function openMq(url,opts,onOk,onFail){var c,done=false;try{c=mqtt.connect(url,op
  c.on('error',function(){});return c;}
 window.setRoomSize=function(n){net.size=n;for(var i=2;i<=4;i++)document.getElementById('rs'+i).classList.toggle('sel',i==n);};
 window.closeRoom=function(){if(net.on&&!started)leaveRoom();document.getElementById('roomOverlay').classList.add('hide');if(!started)document.getElementById('startOverlay').classList.remove('hide');};
-function leaveRoom(){var q=net.mq;
+function leaveRoom(){try{window.voiceOff();}catch(e){}var q=net.mq;
  try{if(q){if(net.host)q.publish(net.base+'/info','{"gone":1}',{retain:true});else if(net.conn)net.conn.send({t:'bye'});setTimeout(function(){try{q.end(true);}catch(e){}},400);}}catch(e){}
  if(net.goneT){clearTimeout(net.goneT);net.goneT=null;}
  net.on=false;net.host=false;net.mq=null;net.conn=null;net.players=[];net.vc={};net.bots={};net.me=-1;net.seq=0;net.seqIn=0;net.dead=false;reqQ.length=0;netQ.length=0;window._mode='pass';room='';
  document.getElementById('roomLabel').innerText='No Room';document.getElementById('roomSetup').style.display='block';document.getElementById('createdBox').style.display='none';document.getElementById('lobbyBox').style.display='none';document.getElementById('roomStartBtn').style.display='none';}
-function showLobbyUI(){document.getElementById('roomSetup').style.display='none';document.getElementById('lobbyBox').style.display='block';nmsg('');}
+function showLobbyUI(){var vb=document.getElementById('voiceOnBtn'),vh=document.getElementById('voiceHint');if(vb){vb.style.display=window._voiceMode?'block':'none';}if(vh&&!window._voiceMode)vh.style.display='none';else if(vh&&!vc.on){vh.style.display='block';vh.innerText='Tap it so you can talk with the other players. Use headphones to avoid echo.';}document.getElementById('roomSetup').style.display='none';document.getElementById('lobbyBox').style.display='block';nmsg('');}
 function renderLobby(names,size){names=names||net.players.map(function(p){return p.name;});size=size||net.size;var h='';for(var i=0;i<size;i++)h+='<div>'+(i+1)+'. '+(names[i]?esc(names[i])+(i==0?' 👑':''):'<span style="color:#999;font-weight:normal">waiting...</span>')+'</div>';
  document.getElementById('lobbyList').innerHTML=h;document.getElementById('lobbyTitle').innerText=names.length+' / '+size+' players'+(net.host?'':' - waiting for host to start');
  var b=document.getElementById('roomStartBtn');if(net.host){b.style.display='block';b.disabled=names.length<2;b.style.opacity=names.length<2?.5:1;b.innerText='▶ START GAME ('+names.length+' players)';}}
@@ -549,7 +609,7 @@ function adopt(mq,info,cid,base,c,nm){
  mq.on('connect',function(){if(net.mq===mq&&net.on&&!net.dead){net.conn.send({t:'hello',name:nm,re:1});if(started)document.getElementById('msg').innerText='Reconnected';}});
  mq.on('close',function(){if(net.mq===mq&&net.on&&started&&!net.dead)document.getElementById('msg').innerText='Connection lost - reconnecting...';});
  document.getElementById('roomLabel').innerText='Room: '+c;showLobbyUI();document.getElementById('lobbyTitle').innerText='Joined! Waiting for host...';}
-function clientRoute(topic,payload){var m;try{m=JSON.parse(payload.toString());}catch(e){return;}if(!m)return;
+function clientRoute(topic,payload){if(topic==net.base+'/v')return;var m;try{m=JSON.parse(payload.toString());}catch(e){return;}if(!m)return;
  if(topic==net.base+'/info'){
   if(m.gone){if(!net.goneT){if(started)document.getElementById('msg').innerText='Host connection lost - waiting...';net.goneT=setTimeout(function(){net.goneT=null;clientClosed();},GRACE);}}
   else if(net.goneT){clearTimeout(net.goneT);net.goneT=null;if(started)document.getElementById('msg').innerText='Host is back';}
